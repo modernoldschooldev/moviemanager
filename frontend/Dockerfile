@@ -1,4 +1,4 @@
-FROM node:16-bullseye-slim AS builder
+FROM node:22-bullseye-slim AS build
 
 WORKDIR /app
 
@@ -7,11 +7,7 @@ RUN npm install
 COPY . .
 RUN npm run build
 
-FROM nginx:stable
+FROM nginx:stable-alpine
 
 WORKDIR /usr/share/nginx/html
-RUN rm -rf ./*
-COPY --from=builder /app/build .
-
-EXPOSE 80
-ENTRYPOINT [ "nginx", "-g", "daemon off;" ]
+COPY --from=build /app/build .

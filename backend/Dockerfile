@@ -1,13 +1,15 @@
-FROM python:3.7-slim-bullseye
+FROM python:3.12-alpine AS build
+
+ENV PYTHONDONTWRITEBYTECODE=1
 
 WORKDIR /app
+COPY . .
 
-ENV PYTHONDONTWRITEBYTECODE 1
-ENV PYTHONUNBUFFERED 1
+RUN python3 -m pip install --no-cache-dir 'uv<=0.8.14'
+RUN uv build
 
-COPY requirements.txt .
-RUN pip3 install --no-cache-dir -r requirements.txt
+FROM python:3.12-alpine
 
-COPY moviemanager ./moviemanager
-
-EXPOSE 8000
+COPY --from=build /app/dist/*.whl /tmp
+RUN python3 -m pip install /tmp/*.whl \
+    && rm -f /tmp/*.whl

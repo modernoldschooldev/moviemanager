@@ -589,7 +589,7 @@ def get_all_categories(db: Session) -> List[models.Category]:
     )
 
 
-def get_all_movies(db: Session) -> List[models.Movie]:
+def get_all_movies(db: Session, unprocessed_only: bool = False) -> List[models.Movie]:
     """Return list of all movies in the database.
 
     List will be sorted in the following manner:
@@ -599,21 +599,21 @@ def get_all_movies(db: Session) -> List[models.Movie]:
 
     Args:
         db: The database session.
+        unprocessed_only: If True, return only unprocessed movies.
     """
 
-    return (
-        db.query(models.Movie)
-        .outerjoin(models.Studio)
-        .outerjoin(models.Series)
-        .order_by(
-            models.Movie.processed,
-            models.Studio.sort_name,
-            models.Series.sort_name,
-            models.Movie.series_number,
-            models.Movie.sort_name,
-        )
-        .all()
-    )
+    query = db.query(models.Movie).outerjoin(models.Studio).outerjoin(models.Series)
+
+    if unprocessed_only:
+        query = query.filter(models.Movie.processed.is_(False))
+
+    return query.order_by(
+        models.Movie.processed,
+        models.Studio.sort_name,
+        models.Series.sort_name,
+        models.Movie.series_number,
+        models.Movie.sort_name,
+    ).all()
 
 
 def get_all_series(db: Session) -> List[models.Series]:

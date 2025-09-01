@@ -69,8 +69,10 @@ def movies_delete(
     summary="Get all movies",
     tags=["movies"],
 )
-def movies_get_all(db: Session = Depends(get_db_session)):
-    return crud.get_all_movies(db)
+def movies_get_all(
+    unprocessed_only: bool = False, db: Session = Depends(get_db_session)
+):
+    return crud.get_all_movies(db, unprocessed_only=unprocessed_only)
 
 
 @router.get(

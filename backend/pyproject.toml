@@ -1,24 +1,26 @@
-[tool.poetry]
-name = "moviemanager"
-version = "2.2.2"
+[project]
+dependencies = [
+  "fastapi[standard]>=0.116.1",
+  "pyyaml>=6.0.2",
+  "sqlalchemy<2.0.0",
+]
 description = "Movie Manager Demo Application"
-authors = ["John Ratliff <john@technoplaza.net>"]
-license = "GPL-3"
+name = "moviemanager"
+readme = "README.md"
+requires-python = ">=3.12"
+version = "2.2.2"
 
-[tool.poetry.dependencies]
-python = "^3.7"
-fastapi = "^0.75.0"
-uvicorn = "^0.17.6"
-SQLAlchemy = "^1.4.32"
-PyYAML = "^6.0"
-
-[tool.poetry.dev-dependencies]
-black = "^22.1.0"
-pytest = "^7.0.1"
-requests = "^2.27.1"
-flake8 = "^4.0.1"
-pytest-mock = "^3.7.0"
+[dependency-groups]
+dev = [
+  "pytest>=8.4.1",
+  "pytest-cov>=6.2.1",
+  "pytest-mock>=3.14.1",
+  "requests>=2.32.5",
+]
 
 [build-system]
-requires = ["poetry-core>=1.0.0"]
-build-backend = "poetry.core.masonry.api"
+build-backend = "uv_build"
+requires = ["uv_build>=0.8.14,<0.9.0"]
+
+[tool.uv.build-backend]
+module-root = ""

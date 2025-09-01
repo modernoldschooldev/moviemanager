@@ -11,44 +11,44 @@ Watch the application be built from scratch on
 
 ## Technology Used in this Project
 
-* TypeScript
-* ReactJS
-* Redux
-* Redux Toolkit
-* React Router
-* Formik
-* TailwindCSS
-* Python
-* FastAPI
-* SQLAlchemy
-* Sqlite
+- TypeScript
+- ReactJS
+- Redux
+- Redux Toolkit
+- React Router
+- Formik
+- TailwindCSS
+- Python
+- FastAPI
+- SQLAlchemy
+- Sqlite
 
 ## How to run this application
 
 ### Docker
 
 1. Install docker and docker-compose
-1. Run `docker-compose -d up`
+1. Run `docker compose up -d`
 
 ### Local Development
 
 #### FastAPI Backend
 
-**Requires python >= 3.7**
+**Requires python >= 3.12**
 
 1. Add movie files to imports
-1. Run with python poetry - **Requires poetry**
+1. Run with uv - **Requires astral uv**
 
    1. Install environment
 
       ```bash
-      poetry install
+      uv sync
       ```
 
    1. Run backend
 
       ```bash
-      poetry run python run.py
+      uv run run.py
       ```
 
 1. Using venv and pip - **Requires venv module and pip**
@@ -82,13 +82,13 @@ Watch the application be built from scratch on
 
 ### Frontend
 
-* add end-to-end tests with cypress
+- add end-to-end tests with cypress
 
 ### Backend
 
-* automated test suite with pytest
-* SQLAlchemy 2.0 API
-* async SQLAlchemy
+- automated test suite with pytest
+- SQLAlchemy 2.0 API
+- async SQLAlchemy
 
 ## License
 

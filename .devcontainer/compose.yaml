@@ -1,0 +1,12 @@
+---
+services:
+  devc:
+    build:
+      context: ..
+      dockerfile: .devcontainer/Dockerfile
+    command: sleep infinity
+    environment:
+      - MM_DB_PATH=/var/db/moviemanager
+    volumes:
+      - ..:/workspace:cached,z
+      - /tank/nas/mmdb:/var/db/moviemanager

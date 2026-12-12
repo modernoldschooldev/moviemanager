@@ -1,0 +1,10 @@
+---
+services:
+  devc:
+    build:
+      context: ..
+      dockerfile: .devcontainer/Dockerfile
+    command: sleep infinity
+    container_name: mm-devc
+    volumes:
+      - ..:/workspace:cached,z
